@@ -5,5 +5,5 @@ werkzeug==3.1.9
 requests==2.34.2
 pyyaml==6.0.4
 urllib3==2.8.0
-idna==3.20
+idna==3.21
 certifi==2026.11.20
