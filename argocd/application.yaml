@@ -11,10 +11,8 @@ spec:
     path: helm/secure-platform-pipeline
   destination:
     server: https://kubernetes.default.svc
-    namespace: spp
+    namespace: spp-app
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
