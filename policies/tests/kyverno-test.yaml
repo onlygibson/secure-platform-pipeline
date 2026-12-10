@@ -5,9 +5,11 @@ metadata:
   name: disallow-root-user
 policies:
   - ../disallow-root.yaml
+  - ../require-limits.yaml
 resources:
   - nonroot-pod.yaml
   - root-pod.yaml
+  - no-limits-pod.yaml
 results:
   - policy: disallow-root-user
     isValidatingPolicy: true
@@ -21,3 +23,15 @@ results:
     resources:
       - root-test
     result: fail
+  - policy: require-resource-limits
+    isValidatingPolicy: true
+    kind: Pod
+    resources:
+      - no-limits-test
+    result: fail
+  - policy: require-resource-limits
+    isValidatingPolicy: true
+    kind: Pod
+    resources:
+      - nonroot-test
+    result: pass
