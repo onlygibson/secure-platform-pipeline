@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   # kind loads this local image (built by scripts/setup-local.sh, same tag).
   # CI also publishes a Cosign-signed image to GHCR on every push to main.
-  repository: secure-platform-pipeline
+  repository: ghcr.io/onlygibson/secure-platform-pipeline
   tag: "b3469988b56bc74db2e6f39886e36e6f1d1abad8"
   pullPolicy: IfNotPresent
 
