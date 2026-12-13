@@ -138,7 +138,7 @@ jobs:
 
       - name: Point values.yaml to the new image 
         run: |
-            sed -i "s/^ tag: .*/  tag: \"${{ github.sha }}\"/" helm/secure-platform-pipeline/values.yaml
+            sed -i "s/^  tag: .*/  tag: \"${{ github.sha }}\"/" helm/secure-platform-pipeline/values.yaml
             git diff
       - name: Open a PR with the new tag
         env:
