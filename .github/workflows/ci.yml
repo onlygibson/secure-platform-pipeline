@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore:
+      - "helm/secure-platform-pipeline/values.yaml"
 
 permissions:
   contents: read
@@ -122,3 +124,31 @@ jobs:
 
       - name: Test Kyverno policies
         run: kyverno test policies/tests
+  bump-image-tag:
+    needs: publish-and-sign
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Point values.yaml to the new image 
+        run: |
+            sed -i "s/^ tag: .*/  tag: \"${{ github.sha }}\"/" helm/secure-platform-pipeline/values.yaml
+            git diff
+      - name: Open a PR with the new tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="deploy/image-${GITHUB_SHA::7}"
+          git config user.name "github-actions[bot]"
+          git switch -c "${BRANCH}"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Deploy image ${GITHUB_SHA::7}"
+          git push -u origin "$BRANCH"
+          gh pr create --title "Deploy image ${GITHUB_SHA::7}" --body "Automated: point values.yaml at the image CI just published and signed."
+          
